@@ -1,0 +1,75 @@
+  <h1>Product Inventory Management System</h1>
+
+<div class="product">
+  <h1>Product Form</h1>
+  <form #form="ngForm" (ngSubmit)="productdata(form)">
+  <label>Product Code</label>
+  <input type="text" ngModel name="code"><br><br>
+  <label>Product Name</label>
+  <input type="text" ngModel name="name"><br><br> 
+  <label>Product Category</label>
+  <input type="text" ngModel name="category"><br><br>
+  <label>Product Price</label>
+  <input type="number" ngModel name="price"><br><br> 
+  <button type="submit">Add Product</button><br><br>
+  <button type="button" (click)="productslist()">Products List</button><br><br>
+  </form>
+  <table *ngIf="showpro">
+    <thead>
+      <th>Product Code</th>
+      <th>Product Name</th>
+      <th>Product Category</th>
+      <th>Product Price</th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of productsdb">
+        <td>{{i.productCode}}</td>
+        <td>{{i.productName}}</td>
+        <td>{{i.category}}</td>
+        <td>{{i.price}}</td>
+     </tr>
+    </tbody>
+  </table><br><br>
+<h3>For retriving the data</h3>
+
+  <input type="text" #pid placeholder="Enter Product ID"><br><br>
+<button (click)="getProductById(pid.value)">Get Product</button>
+
+<div *ngIf="selectedProduct">
+  <h3>Product Details</h3>
+  <p>Code: {{ selectedProduct.productCode }}</p>
+  <p>Name: {{ selectedProduct.productName }}</p>
+  <p>Category: {{ selectedProduct.category }}</p>
+  <p>Price: {{ selectedProduct.price }}</p>
+</div>
+<h3>For Deletion</h3>
+
+ <input type="text" #delId placeholder="Enter Product ID"><br><br>
+<button (click)="deletebyid(delId.value.trim())">Delete Product</button>
+
+
+
+<h3>For Updating Product</h3>
+
+<input type="text" #updId placeholder="Enter Product ID"><br><br>
+
+<form #uForm="ngForm" (ngSubmit)="updateProduct(updId.value.trim(), uForm)">
+
+  <label>Product Code</label>
+  <input type="text" ngModel name="productCode"><br><br>
+
+  <label>Product Name</label>
+  <input type="text" ngModel name="productName"><br><br>
+
+  <label>Category</label>
+  <input type="text" ngModel name="category"><br><br>
+
+  <label>Price</label>
+  <input type="number" ngModel name="price"><br><br>
+
+  <button type="submit">Update Product</button>
+</form>
+
+</div>
+
+
